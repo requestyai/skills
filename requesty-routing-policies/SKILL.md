@@ -53,10 +53,10 @@ response = client.chat.completions.create(
     model="policy/sonnet-reliable",
     messages=[{"role": "user", "content": "Hello!"}]
 )
-# response.model shows which model actually handled the request
+# response.model shows which model handled the request
 ```
 
-**Retry mechanics**: Exponential backoff (500ms → 1s → 2s → 4s). Each model gets 0–10 retries. Rate-limit errors (429) get longer delays. Requesty's fallback policies achieve 99.25% eventual success rate vs 85% direct (see https://www.requesty.ai/data/policy-eventual-success-trend-jan-april-2026).
+**Retry mechanics**: Exponential backoff (500ms → 1s → 2s → 4s). Each model gets 0 to 10 retries. Rate-limit errors (429) get longer delays. Requesty's fallback policies achieve 99.25% eventual success rate vs 85% direct (see https://www.requesty.ai/data/policy-eventual-success-trend-jan-april-2026).
 
 ### 2. Load Balancing
 
@@ -186,7 +186,7 @@ response = client.chat.completions.create(
 )
 ```
 
-Analytics headers (`X-Requesty-*`) track which model the policy actually selected. Budget limits apply regardless of which model the policy routes to.
+Analytics headers (`X-Requesty-*`) track which model the policy selected. Budget limits apply regardless of which model the policy routes to.
 
 ## Verifying Your Policy
 

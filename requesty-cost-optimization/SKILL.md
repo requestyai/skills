@@ -127,7 +127,7 @@ What's your monthly budget?
 │   ├── Text only → deepseek/deepseek-chat ($0.14/M in, $0.28/M out)
 │   ├── Need tools → anthropic/claude-haiku-5-5 ($0.10/M in, $0.50/M out)
 │   └── OpenAI ecosystem → openai/gpt-6-luna ($0.10/M in, $0.50/M out)
-├── $10–$100/month
+├── $10 to $100/month
 │   ├── General purpose → deepseek/deepseek-v4.1-flash ($0.30/M in, $1.20/M out)
 │   ├── Coding → anthropic/claude-sonnet-5-5 with auto routing (see requesty-auto-routing)
 │   └── With caching → anthropic/claude-sonnet-5-5 + auto_cache
