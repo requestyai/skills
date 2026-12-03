@@ -101,12 +101,13 @@ VS Code: pick the **Requesty** provider (not Kilo Gateway), paste the key, choos
 
 ## OpenClaw
 
-Requesty is a built-in provider: choose it in the onboarding wizard and paste the key. Switch models with `openclaw models set requesty/claude-haiku-5-5`. Policies go in the `models.providers.requesty.models` array in `~/.openclaw/openclaw.json`, as entries with an `id`:
+Requesty is a built-in provider: choose it in the onboarding wizard and paste the key. Switch models with `openclaw models set requesty/claude-haiku-5-5`. Policies go in the `models.providers.requesty.models` array in `~/.openclaw/openclaw.json`, as entries with an `id`. Add the entry to the array, keeping any entries already there:
 
-```bash
-openclaw config set models.providers.requesty.models '[{"id":"policy/coding-default","name":"Coding default (policy)"}]' --strict-json
-openclaw models set requesty/policy/coding-default
+```json
+{ "id": "policy/coding-default", "name": "Coding default (policy)" }
 ```
+
+Then `openclaw models set requesty/policy/coding-default`. `openclaw config set models.providers.requesty.models '[...]' --strict-json` replaces the whole array, so only use it with the complete list.
 
 OpenClaw treats everything after `@` as an auth profile, so `@eu` IDs lose their suffix. Put EU models in a routing policy and reference `requesty/policy/<name>` instead, and set `models.providers.requesty.baseUrl` to `https://router.eu.requesty.ai/v1/`.
 
