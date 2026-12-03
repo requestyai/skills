@@ -2,7 +2,7 @@
 
 ## Intelligent Routing
 
-Route requests across 40 providers through one API endpoint.
+Route requests across 40+ providers through one API endpoint.
 
 - **Fallback policies**: Automatic failover chains. If model A fails, try model B, then C.
 - **Load balancing**: Weighted traffic distribution across models.
@@ -96,5 +96,6 @@ Docs: https://docs.requesty.ai/features/mcp-gateway
 
 - **Zero Data Retention (ZDR)**: Organization-level guarantee that prompts and responses are never stored
 - **EU routing**: Frankfurt-based endpoints for GDPR compliance
+- **SOC 2 and GDPR**: Requesty is SOC 2 Type I certified (Type II audit in progress) and GDPR compliant, with a DPA available. Details: https://trust.requesty.ai
 - **Compliance evidence**: Downloadable report from the Compliance page
 - **BYOK**: Your provider keys, your data policies

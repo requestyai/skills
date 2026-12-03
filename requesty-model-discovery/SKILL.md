@@ -5,7 +5,7 @@ description: Discover, search, compare, and select from 600+ AI models available
 
 # Requesty Model Discovery
 
-Query, search, compare, and select from 600+ AI models across 40 providers, all accessible through a single OpenAI-compatible API at `https://router.requesty.ai/v1`.
+Query, search, compare, and select from 600+ AI models across 40+ providers, all accessible through a single OpenAI-compatible API at `https://router.requesty.ai/v1`.
 
 ## Prerequisites
 
@@ -43,7 +43,7 @@ Every model returned by `GET /v1/models` has these fields:
 
 **Pricing is per-token in USD.** Multiply by 1,000,000 for per-million-token pricing.
 
-## Providers (40)
+## Providers (40+)
 
 | Provider prefix | Example model | Notes |
 |----------------|---------------|-------|

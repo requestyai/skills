@@ -116,6 +116,8 @@ What's your goal?
 │   └── Load Balancing
 │       ├── A/B testing quality → 50/50 split
 │       └── Gradual migration → 90/10 → 70/30 → 50/50
+├── Balance speed, price and reliability?
+│   └── Advanced (see requesty-advanced-routing skill)
 └── Fastest response time?
     └── Latency-Based
         ├── Same model across providers → Provider Latency

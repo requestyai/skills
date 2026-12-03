@@ -105,7 +105,7 @@ response = client.chat.completions.create(
 | **SOC 2** | Credential and secret detection prevents exposure |
 | **HIPAA** | Personal health identifiers caught by PII filters |
 
-Combine with **EU routing** (`base_url="https://router.eu.requesty.ai/v1"` plus EU-hosted models, see the `requesty-eu-data-residency` skill) for EU data residency. Guardrails help enforce a data-handling policy and produce evidence; they do not by themselves certify compliance with GDPR, PCI DSS or SOC 2.
+Combine with **EU routing** (`base_url="https://router.eu.requesty.ai/v1"` plus EU-hosted models, see the `requesty-eu-data-residency` skill) for EU data residency. Guardrails help enforce a data-handling policy and produce evidence; they do not by themselves certify your own compliance with GDPR, PCI DSS or SOC 2. Requesty itself is SOC 2 Type I certified (Type II audit in progress) and GDPR compliant, with a DPA available: https://trust.requesty.ai
 
 ## Decision Tree
 
