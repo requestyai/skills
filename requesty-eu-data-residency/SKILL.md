@@ -62,7 +62,7 @@ Find the full list in the Model Library (https://app.requesty.ai/model-library) 
 Per-request settings can be forgotten. For a guarantee:
 
 1. **Restrict the serving region**: Compliance page (https://app.requesty.ai/compliance) > Serving region > Restrict regions > EU. Requests to the global, US or AP routers are then rejected. Admin only.
-2. **Approve only EU models**: Model Library > filter Regions to EU > select > Add Selected to Approved Models. Requests for any other model are rejected with `403 Provider blocked by policy`.
+2. **Approve only EU models**: Model Library > filter Regions to EU > select > Add Selected to Approved Models. Adding does not remove existing approvals: switch the status filter to *Approved* and remove every non-EU model (or set the full list with `POST /v1/manage/org/approved-model`, which replaces it). Requests for any other model are then rejected with `403 Provider blocked by policy`.
 3. Optionally attach an **EU-only access list** to specific groups or keys if only part of the organization needs the guarantee (see the `requesty-management-api` skill).
 
 ## EU-only fallback policy
