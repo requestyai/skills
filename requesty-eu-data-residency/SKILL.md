@@ -88,6 +88,10 @@ claude
 
 OpenCode and Kilo Code: set `baseURL` to `https://router.eu.requesty.ai/v1` and use `@eu` models. OpenClaw: set the EU router with `openclaw config set models.providers.requesty.baseUrl https://router.eu.requesty.ai/v1/`, and because OpenClaw drops `@` suffixes, put EU models in a routing policy and use `requesty/policy/<name>`.
 
+## Compliance
+
+Requesty is GDPR compliant with a DPA available, and SOC 2 Type I certified (Type II audit in progress). Details: https://trust.requesty.ai
+
 ## Other data controls to mention
 
 - BYOK: a provider key can point at a regional endpoint, e.g. OpenAI `https://eu.api.openai.com/v1` (see the `requesty-byok` skill).

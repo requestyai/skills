@@ -12,6 +12,7 @@ npx skills add requestyai/skills
 |---|---|
 | [`requesty-headers`](claude-code-analytics/skills/requesty-headers) | Configures Claude Code to automatically attach branch, repo, agent, and user headers to every API request when routing through Requesty's gateway. |
 | [`requesty-opencode-analytics`](opencode-analytics) | Installs a shell wrapper and configures OpenCode to send per-session metadata headers (branch, repo, agent, user) to Requesty's gateway. |
+| [`requesty-advanced-routing`](requesty-advanced-routing) | Set up Requesty Advanced Routing policies, which rank the models in a policy on every request by a weighted mix of speed, price and reliability from live performance data, then fall back down the ranking on failure. |
 | [`requesty-api-integration`](requesty-api-integration) | Comprehensive guide for AI agents to integrate with the Requesty API gateway. |
 | [`requesty-auto-routing`](requesty-auto-routing) | Set up Requesty Auto Routing (beta), where a decision model reads the first message of each conversation and sends it to the right model, so easy requests go to a fast cheap model and hard ones to the strongest. |
 | [`requesty-byok`](requesty-byok) | Use your own provider API keys (BYOK) with Requesty for OpenAI, Anthropic, Amazon Bedrock, Azure AI Foundry, Google AI Studio, Vertex AI, Mistral and xAI, including regional endpoints and mixing your keys with Requesty capacity in fallback policies. |

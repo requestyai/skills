@@ -5,7 +5,7 @@ description: "Integrate Requesty's unified AI gateway with popular frameworks: O
 
 # Requesty Framework Integrations
 
-Two-line integration with any OpenAI-compatible SDK or framework. Change `base_url` and `api_key`: everything else stays the same. Access 600+ models across 40 providers through a single endpoint.
+Two-line integration with any OpenAI-compatible SDK or framework. Change `base_url` and `api_key`: everything else stays the same. Access 600+ models across 40+ providers through a single endpoint.
 
 ## Prerequisites
 

@@ -5,7 +5,7 @@ description: Comprehensive guide for AI agents to integrate with the Requesty AP
 
 # Requesty API Integration
 
-Requesty is a unified AI gateway routing requests to 600+ models from 40 providers through a single API. OpenAI SDK-compatible. Two lines to switch from OpenAI.
+Requesty is a unified AI gateway routing requests to 600+ models from 40+ providers through a single API. OpenAI SDK-compatible. Two lines to switch from OpenAI.
 
 ## Authentication
 
