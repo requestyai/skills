@@ -42,8 +42,8 @@ RESPONSE=$(curl -s -X POST https://api-v2.requesty.ai/v1/manage/apikey \
     "monthly_limit": 5,
     "expires_at": "2026-12-31T23:59:59Z"
   }')
-KEY_ID=$(echo "$RESPONSE" | jq -r .api_key_id)
-REQUESTY_API_KEY=$(echo "$RESPONSE" | jq -r .api_key)
+export KEY_ID=$(echo "$RESPONSE" | jq -r .api_key_id)
+export REQUESTY_API_KEY=$(echo "$RESPONSE" | jq -r .api_key)
 echo "::add-mask::$REQUESTY_API_KEY"   # GitHub Actions; use your CI's secret masking
 ```
 
