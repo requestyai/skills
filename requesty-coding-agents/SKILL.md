@@ -103,7 +103,7 @@ VS Code: pick the **Requesty** provider (not Kilo Gateway), paste the key, choos
 
 Requesty is a built-in provider: choose it in the onboarding wizard and paste the key. Switch models with `openclaw models set requesty/claude-haiku-5-5`. Policies go under `models.providers.requesty.models` in `~/.openclaw/openclaw.json`.
 
-OpenClaw treats everything after `@` as an auth profile, so `@eu` IDs lose their suffix. Put EU models in a routing policy and reference `requesty/policy/<name>` instead.
+OpenClaw treats everything after `@` as an auth profile, so `@eu` IDs lose their suffix. Put EU models in a routing policy and reference `requesty/policy/<name>` instead, and set `models.providers.requesty.baseUrl` to `https://router.eu.requesty.ai/v1/`.
 
 ## Hermes Agent
 

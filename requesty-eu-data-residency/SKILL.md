@@ -86,7 +86,7 @@ export ANTHROPIC_MODEL=claude-sonnet-5-5@eu
 claude
 ```
 
-OpenCode and Kilo Code: set `baseURL` to `https://router.eu.requesty.ai/v1` and use `@eu` models. OpenClaw drops `@` suffixes, so put EU models in a routing policy and use `requesty/policy/<name>`.
+OpenCode and Kilo Code: set `baseURL` to `https://router.eu.requesty.ai/v1` and use `@eu` models. OpenClaw: set the EU router with `openclaw config set models.providers.requesty.baseUrl https://router.eu.requesty.ai/v1/`, and because OpenClaw drops `@` suffixes, put EU models in a routing policy and use `requesty/policy/<name>`.
 
 ## Other data controls to mention
 
