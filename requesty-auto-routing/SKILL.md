@@ -49,7 +49,7 @@ Or with the Management API (`POST https://api-v2.requesty.ai/v1/manage/policy`, 
       "instruction": "What kind of change is this?",
       "branches": {
         "small fix or question about existing code": "anthropic/claude-haiku-5-5",
-        "new feature across several files": "policy/opus-fallback"
+        "new feature across several files": "anthropic/claude-opus-5-5"
       },
       "default_model": "anthropic/claude-opus-5-5",
       "min_threshold": 0.5
@@ -57,6 +57,8 @@ Or with the Management API (`POST https://api-v2.requesty.ai/v1/manage/policy`, 
   }
 }
 ```
+
+A target can also be an existing policy as `policy/<name>`; create that policy first.
 
 ## Use it
 
