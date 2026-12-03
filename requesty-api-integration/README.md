@@ -2,7 +2,7 @@
 
 A comprehensive guide for AI agents to discover, authenticate with, and use the Requesty API gateway.
 
-Requesty is a unified AI gateway and LLM router for 400+ models. It provides a single OpenAI-compatible API with intelligent routing, caching, failover, observability, and enterprise governance.
+Requesty is a unified AI gateway and LLM router for 600+ models. It provides a single OpenAI-compatible API with intelligent routing, caching, failover, observability, and enterprise governance.
 
 ## What this skill provides
 
@@ -20,11 +20,11 @@ from openai import OpenAI
 
 client = OpenAI(
     base_url="https://router.requesty.ai/v1",
-    api_key="rqy_your_api_key"
+    api_key="rqsty-sk-..."
 )
 
 response = client.chat.completions.create(
-    model="openai/gpt-4.1",
+    model="openai/gpt-6-sol",
     messages=[{"role": "user", "content": "Hello"}]
 )
 ```

@@ -5,7 +5,7 @@ description: Comprehensive guide for AI agents to integrate with the Requesty AP
 
 # Requesty API Integration
 
-Requesty is a unified AI gateway routing requests to 400+ models from 30+ providers through a single API. OpenAI SDK-compatible. Two lines to switch from OpenAI.
+Requesty is a unified AI gateway routing requests to 600+ models from 40 providers through a single API. OpenAI SDK-compatible. Two lines to switch from OpenAI.
 
 ## Authentication
 
@@ -14,11 +14,11 @@ from openai import OpenAI
 
 client = OpenAI(
     base_url="https://router.requesty.ai/v1",
-    api_key="rqy_your_api_key"  # Get key at https://app.requesty.ai/api-keys
+    api_key="rqsty-sk-..."  # Get key at https://app.requesty.ai/api-keys
 )
 ```
 
-Keys start with `rqy_`. New accounts get $10 in free credits.
+Keys start with `rqsty-sk-`. Free models need no credit card.
 
 ## Base URLs
 
@@ -29,7 +29,7 @@ Keys start with `rqy_`. New accounts get $10 in free credits.
 
 ## Model naming
 
-Format: `provider/model`. Examples: `openai/gpt-4.1`, `anthropic/claude-sonnet-4-20250514`, `google/gemini-2.5-pro`.
+Format: `provider/model`. Examples: `openai/gpt-6-sol`, `anthropic/claude-sonnet-5-5`, `google/gemini-4-hydrogen`.
 
 ## Core endpoints
 

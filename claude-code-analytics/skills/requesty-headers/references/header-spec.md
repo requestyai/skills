@@ -2,7 +2,7 @@
 
 ## Overview
 
-Requesty's gateway captures any HTTP header with the `X-Requesty-` prefix and makes it available in your Requesty dashboards. This lets you break down API spend by branch, developer, or any custom dimension — so you can answer questions like "which feature branch is burning the most credits?" or "how much is each developer spending?"
+Requesty's gateway captures any HTTP header with the `X-Requesty-` prefix and makes it available in your Requesty dashboards. This lets you break down API spend by branch, developer, or any custom dimension, so you can answer questions like "which feature branch is burning the most credits?" or "how much is each developer spending?"
 
 ## Standard Headers
 
@@ -45,7 +45,7 @@ You can add your own `X-Requesty-*` headers beyond the standard set. Any header 
 1. The shell wrapper sets `ANTHROPIC_CUSTOM_HEADERS` before launching Claude Code
 2. Claude Code sends these headers with every API request to Requesty's gateway
 3. Requesty captures all `X-Requesty-*` headers and stores them with the request
-4. Headers are stripped before forwarding to the AI provider — they never leave Requesty
+4. Headers are stripped before forwarding to the AI provider; they never leave Requesty
 
 ## Format in ANTHROPIC_CUSTOM_HEADERS
 

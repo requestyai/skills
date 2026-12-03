@@ -2,29 +2,29 @@
 
 ## Intelligent Routing
 
-Route requests across 30+ providers through one API endpoint.
+Route requests across 40 providers through one API endpoint.
 
 - **Fallback policies**: Automatic failover chains. If model A fails, try model B, then C.
 - **Load balancing**: Weighted traffic distribution across models.
 - **Latency routing**: Automatically picks the fastest available model.
-- **Cost routing**: Routes to the cheapest model that meets requirements.
+- **Auto routing**: A decision model reads the first message and picks the model for the conversation.
 
 Create policies at https://app.requesty.ai/routing-policies.
 Use `model="policy/your-policy-name"` in requests.
 
 ## Prompt Caching
 
-Automatic response caching reduces costs by up to 90%.
+Automatic prompt caching reduces input token costs by up to 90% on supported models.
 
 ```python
 response = client.chat.completions.create(
-    model="anthropic/claude-sonnet-4-20250514",
+    model="anthropic/claude-sonnet-5-5",
     messages=messages,
     extra_body={"requesty": {"auto_cache": True}}
 )
 ```
 
-Caching works by hashing the prompt prefix. Repeated conversations with the same system prompt hit the cache.
+Requesty adds the provider's prompt-cache markers for you. Repeated requests with the same long prefix (system prompt, documents, history) are billed at the cached input price.
 
 ## Observability
 
@@ -42,7 +42,7 @@ Tag requests with metadata for filtering:
 
 ```python
 response = client.chat.completions.create(
-    model="openai/gpt-4.1",
+    model="openai/gpt-6-sol",
     messages=messages,
     extra_headers={
         "X-Requesty-Branch": "feat/new-feature",
@@ -94,7 +94,7 @@ Docs: https://docs.requesty.ai/features/mcp-gateway
 
 ## Data Privacy
 
-- **Zero Data Retention (ZDR)**: Available for all providers
+- **Zero Data Retention (ZDR)**: Organization-level guarantee that prompts and responses are never stored
 - **EU routing**: Frankfurt-based endpoints for GDPR compliance
-- **SOC2/GDPR/HIPAA**: Compliance certifications
+- **Compliance evidence**: Downloadable report from the Compliance page
 - **BYOK**: Your provider keys, your data policies

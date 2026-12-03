@@ -1,15 +1,15 @@
 ---
 name: requesty-routing-policies
-description: Build intelligent routing policies for LLM requests — fallback chains, load balancing, and latency-based routing through Requesty's gateway. Use this skill when the user asks about model failover, automatic retries, load balancing AI requests, A/B testing models, latency optimization, routing traffic across providers, creating a fallback chain, or making their AI application more reliable. Also use when the user mentions "policy/", routing policies, provider redundancy, multi-model strategies, or wants to avoid downtime from provider outages.
+description: "Build intelligent routing policies for LLM requests: fallback chains, load balancing, and latency-based routing through Requesty's gateway. Use this skill when the user asks about model failover, automatic retries, load balancing AI requests, A/B testing models, latency optimization, routing traffic across providers, creating a fallback chain, or making their AI application more reliable. Also use when the user mentions \"policy/\", routing policies, provider redundancy, multi-model strategies, or wants to avoid downtime from provider outages."
 ---
 
 # Requesty Routing Policies
 
-Build intelligent routing that automatically handles failover, load balancing, and latency optimization across 500+ models — no code changes needed beyond swapping the model string to `policy/your-policy-name`.
+Build intelligent routing that automatically handles failover, load balancing, and latency optimization across 600+ models, no code changes needed beyond swapping the model string to `policy/your-policy-name`.
 
 ## Prerequisites
 
-- Requesty API key (`rqy_...`) — https://app.requesty.ai/api-keys
+- Requesty API key (`rqsty-sk-...`), https://app.requesty.ai/api-keys
 - Policies are created in the dashboard: https://app.requesty.ai/routing-policies
 
 ## How Policies Work
@@ -18,13 +18,13 @@ Instead of hardcoding a model name, reference a policy:
 
 ```python
 # Before: single point of failure
-model="anthropic/claude-sonnet-4-5"
+model="anthropic/claude-sonnet-5-5"
 
 # After: resilient routing
 model="policy/my-policy-name"
 ```
 
-The router handles retries, failover, and provider selection transparently. Your code sees a normal response — it never knows about the failures.
+The router handles retries, failover, and provider selection transparently. Your code sees a normal response, it never knows about the failures.
 
 ## Policy Types
 
@@ -36,9 +36,9 @@ Tries models in priority order. If one fails (timeout, rate limit, 5xx), automat
 
 ```
 Policy: "sonnet-reliable" (Fallback Chain)
-1. anthropic/claude-sonnet-4-5            (1 retry)
-2. bedrock/claude-sonnet-4-5@eu-central-1 (1 retry)
-3. openai/gpt-5.5                         (1 retry)
+1. anthropic/claude-sonnet-5-5            (1 retry)
+2. bedrock/claude-sonnet-5-5@eu-central-1 (1 retry)
+3. openai/gpt-6-sol                         (1 retry)
 ```
 
 ```python
@@ -46,7 +46,7 @@ from openai import OpenAI
 
 client = OpenAI(
     base_url="https://router.requesty.ai/v1",
-    api_key="rqy_..."
+    api_key="rqsty-sk-..."
 )
 
 response = client.chat.completions.create(
@@ -66,9 +66,9 @@ Distributes traffic by weight. Ideal for A/B testing, gradual rollouts, cost opt
 
 ```
 Policy: "ab-test-coding" (Load Balancing)
-- anthropic/claude-sonnet-4-5: 70%
-- openai/gpt-5.5:              20%
-- google/gemini-2.5-pro:        10%
+- anthropic/claude-sonnet-5-5: 70%
+- openai/gpt-6-sol:              20%
+- google/gemini-4-hydrogen:        10%
 ```
 
 ```python
@@ -79,7 +79,7 @@ response = client.chat.completions.create(
 print(response.model)  # shows which model was selected
 ```
 
-**Sticky routing**: Requests with the same `trace_id` or `user_id` always go to the same model — no mid-conversation model switches.
+**Sticky routing**: Requests with the same `trace_id` or `user_id` always go to the same model, no mid-conversation model switches.
 
 ### 3. Latency-Based Routing
 
@@ -89,9 +89,9 @@ Automatically routes to the fastest provider using real-time performance data.
 
 ```
 Policy: "fastest-sonnet" (Latency)
-- anthropic/claude-sonnet-4-5
-- bedrock/claude-sonnet-4-5@us-east-1
-- bedrock/claude-sonnet-4-5@eu-central-1
+- anthropic/claude-sonnet-5-5
+- bedrock/claude-sonnet-5-5@us-east-1
+- bedrock/claude-sonnet-5-5@eu-central-1
 ```
 
 ```python
@@ -124,30 +124,30 @@ What's your goal?
 
 ## Common Patterns
 
-### Coding Agent — Maximum Reliability
+### Coding Agent: Maximum Reliability
 
 ```
 Fallback Chain "coding-agent":
-1. anthropic/claude-sonnet-4-5     (1 retry)
-2. openai/gpt-5.5                  (1 retry)
-3. google/gemini-2.5-pro           (1 retry)
+1. anthropic/claude-sonnet-5-5     (1 retry)
+2. openai/gpt-6-sol                  (1 retry)
+3. google/gemini-4-hydrogen           (1 retry)
 ```
 
 ### Cost-Optimized Chat
 
 ```
 Fallback Chain "chat-budget":
-1. deepseek/deepseek-chat          (2 retries)  — $0.14/M in
-2. openai/gpt-5-nano               (1 retry)    — $0.05/M in
-3. anthropic/claude-haiku-4-5      (1 retry)    — $0.80/M in
+1. deepseek/deepseek-chat          (2 retries) , $0.14/M in
+2. openai/gpt-6-luna               (1 retry)   , $0.10/M in
+3. anthropic/claude-haiku-5-5      (1 retry)   , $0.10/M in
 ```
 
 ### EU-Compliant
 
 ```
 Fallback Chain "eu-sonnet":
-1. bedrock/claude-sonnet-4-5@eu-central-1  (2 retries)
-2. azure/gpt-4.1@swedencentral             (1 retry)
+1. bedrock/claude-sonnet-5-5@eu-central-1  (2 retries)
+2. azure/gpt-6.2-sol@swedencentral             (1 retry)
 ```
 
 Use with `base_url="https://router.eu.requesty.ai/v1"` for full EU data path.
@@ -156,9 +156,9 @@ Use with `base_url="https://router.eu.requesty.ai/v1"` for full EU data path.
 
 ```
 Load Balancing "eval-frontier":
-- anthropic/claude-sonnet-4-5: 34%
-- openai/gpt-5.5:              33%
-- google/gemini-2.5-pro:        33%
+- anthropic/claude-sonnet-5-5: 34%
+- openai/gpt-6-sol:              33%
+- google/gemini-4-hydrogen:        33%
 ```
 
 Compare results in analytics: https://app.requesty.ai/analytics (group by model).
