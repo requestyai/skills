@@ -101,7 +101,12 @@ VS Code: pick the **Requesty** provider (not Kilo Gateway), paste the key, choos
 
 ## OpenClaw
 
-Requesty is a built-in provider: choose it in the onboarding wizard and paste the key. Switch models with `openclaw models set requesty/claude-haiku-5-5`. Policies go under `models.providers.requesty.models` in `~/.openclaw/openclaw.json`.
+Requesty is a built-in provider: choose it in the onboarding wizard and paste the key. Switch models with `openclaw models set requesty/claude-haiku-5-5`. Policies go in the `models.providers.requesty.models` array in `~/.openclaw/openclaw.json`, as entries with an `id`:
+
+```bash
+openclaw config set models.providers.requesty.models '[{"id":"policy/coding-default","name":"Coding default (policy)"}]' --strict-json
+openclaw models set requesty/policy/coding-default
+```
 
 OpenClaw treats everything after `@` as an auth profile, so `@eu` IDs lose their suffix. Put EU models in a routing policy and reference `requesty/policy/<name>` instead, and set `models.providers.requesty.baseUrl` to `https://router.eu.requesty.ai/v1/`.
 
@@ -119,7 +124,7 @@ Choose the Requesty provider in the extension settings and paste the key, or use
 
 ## The policy declaration gotcha
 
-OpenCode, Kilo Code and OpenClaw only know the models in their built-in Requesty catalog. A `policy/...` model (or any model missing from their list) fails with `Model not found` or `Unexpected server error` until it is declared under the provider's `models` block. The key is the ID exactly as `GET /v1/models` returns it, without the `requesty/` prefix. Reference it as `requesty/policy/<name>`.
+OpenCode, Kilo Code and OpenClaw only know the models in their built-in Requesty catalog. A `policy/...` model (or any model missing from their list) fails with `Model not found` or `Unexpected server error` until it is declared under the provider's `models` block (an object keyed by ID in OpenCode and Kilo, an array of `{ "id": ... }` entries in OpenClaw). The ID is exactly as `GET /v1/models` returns it, without the `requesty/` prefix. Reference it as `requesty/policy/<name>`.
 
 Recommend a routing policy for teams: the model behind it can be changed in the Requesty console without editing anyone's config.
 
