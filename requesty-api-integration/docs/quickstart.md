@@ -2,8 +2,8 @@
 
 ## 1. Get an API key
 
-Sign up at https://app.requesty.ai/sign-up (includes $10 free credits).
-Create an API key in the dashboard. Keys start with `rqy_`.
+Sign up at https://app.requesty.ai/sign-up (free models need no credit card).
+Create an API key in the dashboard. Keys start with `rqsty-sk-`.
 
 ## 2. Make your first request
 
@@ -14,11 +14,11 @@ from openai import OpenAI
 
 client = OpenAI(
     base_url="https://router.requesty.ai/v1",
-    api_key="rqy_your_api_key"
+    api_key="rqsty-sk-..."
 )
 
 response = client.chat.completions.create(
-    model="openai/gpt-4.1",
+    model="openai/gpt-6-sol",
     messages=[{"role": "user", "content": "Hello"}]
 )
 print(response.choices[0].message.content)
@@ -31,11 +31,11 @@ import OpenAI from "openai";
 
 const client = new OpenAI({
   baseURL: "https://router.requesty.ai/v1",
-  apiKey: "rqy_your_api_key",
+  apiKey: "rqsty-sk-...",
 });
 
 const response = await client.chat.completions.create({
-  model: "anthropic/claude-sonnet-4-20250514",
+  model: "anthropic/claude-sonnet-5-5",
   messages: [{ role: "user", content: "Hello" }],
 });
 ```
@@ -47,11 +47,11 @@ import anthropic
 
 client = anthropic.Anthropic(
     base_url="https://router.requesty.ai",
-    api_key="rqy_your_api_key"
+    api_key="rqsty-sk-..."
 )
 
 message = client.messages.create(
-    model="anthropic/claude-sonnet-4-20250514",
+    model="anthropic/claude-sonnet-5-5",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello"}]
 )
@@ -61,10 +61,10 @@ message = client.messages.create(
 
 ```bash
 curl https://router.requesty.ai/v1/chat/completions \
-  -H "Authorization: Bearer rqy_your_api_key" \
+  -H "Authorization: Bearer rqsty-sk-..." \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "openai/gpt-4.1",
+    "model": "openai/gpt-6-sol",
     "messages": [{"role": "user", "content": "Hello"}]
   }'
 ```
@@ -73,7 +73,7 @@ curl https://router.requesty.ai/v1/chat/completions \
 
 ```python
 stream = client.chat.completions.create(
-    model="openai/gpt-4.1",
+    model="openai/gpt-6-sol",
     messages=[{"role": "user", "content": "Write a haiku"}],
     stream=True
 )
@@ -87,7 +87,7 @@ for chunk in stream:
 
 ```python
 response = client.chat.completions.create(
-    model="openai/gpt-4.1",
+    model="openai/gpt-6-sol",
     messages=[{"role": "user", "content": "What's the weather in Paris?"}],
     tools=[{
         "type": "function",
@@ -110,7 +110,7 @@ response = client.chat.completions.create(
 
 ```python
 response = client.chat.completions.create(
-    model="anthropic/claude-sonnet-4-20250514",
+    model="anthropic/claude-sonnet-5-5",
     messages=[{"role": "user", "content": "Summarize this document..."}],
     extra_body={"requesty": {"auto_cache": True}}
 )
@@ -123,7 +123,7 @@ For GDPR compliance, use the EU base URL:
 ```python
 client = OpenAI(
     base_url="https://router.eu.requesty.ai/v1",
-    api_key="rqy_your_api_key"
+    api_key="rqsty-sk-..."
 )
 ```
 

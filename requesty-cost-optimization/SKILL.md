@@ -5,11 +5,11 @@ description: Reduce AI costs by up to 90% with Requesty's caching, budget contro
 
 # Requesty Cost Optimization
 
-Reduce AI spending by up to 90% through automatic prompt caching, real-time cost tracking, budget controls, and smart model selection — all without changing your application code.
+Reduce AI spending by up to 90% through automatic prompt caching, real-time cost tracking, budget controls, and smart model selection, all without changing your application code.
 
 ## Prerequisites
 
-- Requesty API key (`rqy_...`) — https://app.requesty.ai/api-keys
+- Requesty API key (`rqsty-sk-...`), https://app.requesty.ai/api-keys
 - Analytics dashboard: https://app.requesty.ai/analytics
 
 ## How Requesty Tracks Costs
@@ -30,7 +30,7 @@ Every API response includes the USD cost in the `usage` object:
 - **Non-streaming**: `usage.cost` returned by default
 - **Streaming**: pass `stream_options: {"include_usage": true}` to get a final chunk with `usage.cost`
 
-## 1. Auto Caching — Biggest Cost Saver
+## 1. Auto Caching: Biggest Cost Saver
 
 Requesty automatically caches long system prompts and repeated content. Cache hits cost a fraction of normal input tokens.
 
@@ -41,11 +41,11 @@ from openai import OpenAI
 
 client = OpenAI(
     base_url="https://router.requesty.ai/v1",
-    api_key="rqy_..."
+    api_key="rqsty-sk-..."
 )
 
 response = client.chat.completions.create(
-    model="anthropic/claude-sonnet-4-5",
+    model="anthropic/claude-sonnet-5-5",
     messages=[
         {"role": "system", "content": "YOUR LARGE SYSTEM PROMPT / KNOWLEDGEBASE"},
         {"role": "user", "content": "Answer my question"}
@@ -60,7 +60,7 @@ response = client.chat.completions.create(
 
 ```typescript
 const response = await client.chat.completions.create({
-  model: "anthropic/claude-sonnet-4-5",
+  model: "anthropic/claude-sonnet-5-5",
   messages: [
     { role: "system", content: "YOUR LARGE SYSTEM PROMPT / KNOWLEDGEBASE" },
     { role: "user", content: "Answer my question" }
@@ -75,12 +75,12 @@ const response = await client.chat.completions.create({
 
 | Model | Normal Input | Cached Input | Savings |
 |-------|-------------|-------------|---------|
-| `anthropic/claude-sonnet-4-5` | $3.00/M | $0.30/M | **90%** |
-| `openai/gpt-5.5` | $5.00/M | $0.50/M | **90%** |
-| `google/gemini-2.5-pro` | $1.25/M | $0.31/M | **75%** |
+| `anthropic/claude-sonnet-5-5` | $2.00/M | $0.10/M | **95%** |
+| `openai/gpt-6-sol` | $2.00/M | $0.20/M | **90%** |
+| `google/gemini-4-hydrogen` | $1.50/M | $0.075/M | **95%** |
 | `deepseek/deepseek-chat` | $0.14/M | $0.028/M | **80%** |
 
-> Cache pricing from `cached_price` field in `GET /v1/models`. Some providers also charge a `caching_price` for cache writes (e.g. Anthropic: $3.75/M for writes, $0.30/M for reads).
+> Cache pricing from `cached_price` field in `GET /v1/models`. Some providers also charge a `caching_price` for cache writes (e.g. `anthropic/claude-sonnet-5-5`: $2.50/M for writes, $0.10/M for reads).
 
 ### When Auto Cache Helps Most
 
@@ -105,11 +105,11 @@ Set maximum monthly spend per API key in the dashboard:
 
 https://app.requesty.ai/api-keys → Edit key → Set spend limit
 
-### Per-Project Limits
+### Group and Per-User Budgets
 
-Each project (including each user's Private project) can have its own monthly budget:
+Each group has a monthly budget and a per-member budget (`0` means unlimited). A user in several groups spends against the group that owns the API key they use:
 
-https://app.requesty.ai/settings → Projects → Set limit
+https://app.requesty.ai/groups → Set budget (or the Management API, see the `requesty-management-api` skill)
 
 ### Spending Alerts
 
@@ -125,15 +125,15 @@ https://app.requesty.ai/alerts
 What's your monthly budget?
 ├── <$10/month
 │   ├── Text only → deepseek/deepseek-chat ($0.14/M in, $0.28/M out)
-│   ├── Need tools → deepseek/deepseek-v4-flash ($0.14/M in, $0.28/M out)
-│   └── OpenAI ecosystem → openai/gpt-5-nano ($0.05/M in, $0.40/M out)
+│   ├── Need tools → anthropic/claude-haiku-5-5 ($0.10/M in, $0.50/M out)
+│   └── OpenAI ecosystem → openai/gpt-6-luna ($0.10/M in, $0.50/M out)
 ├── $10–$100/month
-│   ├── General purpose → google/gemini-2.5-flash ($0.15/M in, $0.60/M out)
-│   ├── Coding → anthropic/claude-haiku-4-5 ($0.80/M in, $4.00/M out)
-│   └── With caching → anthropic/claude-sonnet-4-5 + auto_cache
+│   ├── General purpose → deepseek/deepseek-v4.1-flash ($0.30/M in, $1.20/M out)
+│   ├── Coding → anthropic/claude-sonnet-5-5 with auto routing (see requesty-auto-routing)
+│   └── With caching → anthropic/claude-sonnet-5-5 + auto_cache
 └── $100+/month
-    ├── Best quality → anthropic/claude-sonnet-4-5 ($3/M in, $15/M out)
-    ├── Frontier reasoning → openai/gpt-5.5 ($5/M in, $30/M out)
+    ├── Best quality → anthropic/claude-opus-5-5 ($4/M in, $20/M out)
+    ├── Strong all-rounder → anthropic/claude-sonnet-5-5 or openai/gpt-6-sol ($2/M in, $10/M out)
     └── Cost-tiered fallback → policy/ with cheap→expensive chain
 ```
 
@@ -144,7 +144,7 @@ What's your monthly budget?
 ```python
 import json, urllib.request
 
-api_key = "rqy_..."
+api_key = "rqsty-sk-..."
 req = urllib.request.Request(
     "https://router.requesty.ai/v1/models",
     headers={"Authorization": f"Bearer {api_key}"}
@@ -168,7 +168,7 @@ for model in sorted(data["data"], key=lambda x: (x.get("input_price") or 0)):
 
 Use your own provider API keys through Requesty to potentially get volume discounts while keeping routing, caching, and analytics:
 
-https://app.requesty.ai/settings → Provider Keys
+https://app.requesty.ai/byoks (see the `requesty-byok` skill)
 
 The analytics dashboard splits costs into **Requesty Cost** vs **Provider Cost** for easy comparison.
 
@@ -194,7 +194,7 @@ Tag requests with metadata for granular tracking:
 
 ```python
 response = client.chat.completions.create(
-    model="anthropic/claude-sonnet-4-5",
+    model="anthropic/claude-sonnet-5-5",
     messages=[...],
     extra_body={
         "requesty": {
@@ -215,9 +215,10 @@ print(f"This request cost: ${response.usage.cost:.6f}")
 
 - [ ] Enable `auto_cache: true` on all requests with large system prompts
 - [ ] Set per-key spend limits to prevent runaway costs
-- [ ] Use `deepseek/deepseek-chat` or `openai/gpt-5-nano` for non-critical tasks
+- [ ] Use `deepseek/deepseek-chat`, `openai/gpt-6-luna` or `anthropic/claude-haiku-5-5` for non-critical tasks
+- [ ] Try an auto routing policy so only hard requests reach the expensive model
 - [ ] Create a cost-tiered fallback policy (cheap model first → premium backup)
-- [ ] Check the Savings tab — if savings < 20%, you're missing caching opportunities
+- [ ] Check the Savings tab, if savings < 20%, you're missing caching opportunities
 - [ ] Add `X-Requesty-*` headers to identify which agents/features cost the most
 - [ ] Review the "By Model" breakdown monthly and switch expensive low-value models
 

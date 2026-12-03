@@ -12,17 +12,17 @@
 All requests require a Bearer token in the `Authorization` header.
 
 ```
-Authorization: Bearer rqy_your_api_key
+Authorization: Bearer rqsty-sk-...
 ```
 
-Get your API key at https://app.requesty.ai/api-keys. New accounts receive $10 in free credits.
+Get your API key at https://app.requesty.ai/api-keys. Free models need no credit card.
 
 ## Model naming
 
 Models use the format `provider/model`. Examples:
-- `openai/gpt-4.1`
-- `anthropic/claude-sonnet-4-20250514`
-- `google/gemini-2.5-pro`
+- `openai/gpt-6-sol`
+- `anthropic/claude-sonnet-5-5`
+- `google/gemini-4-hydrogen`
 - `deepseek/deepseek-chat`
 
 Call `GET /v1/models` for the current list of available models.
@@ -37,7 +37,7 @@ OpenAI-compatible chat completions. Supports streaming, function calling, struct
 
 ```json
 {
-  "model": "openai/gpt-4.1",
+  "model": "openai/gpt-6-sol",
   "messages": [
     {"role": "system", "content": "You are a helpful assistant."},
     {"role": "user", "content": "Hello"}
@@ -55,7 +55,7 @@ OpenAI Responses API format. Supports web search, file search, and computer use 
 **Basic request:**
 ```json
 {
-  "model": "openai/gpt-4.1",
+  "model": "openai/gpt-6-sol",
   "input": "Tell me a joke"
 }
 ```
@@ -63,7 +63,7 @@ OpenAI Responses API format. Supports web search, file search, and computer use 
 **With web search:**
 ```json
 {
-  "model": "openai/gpt-4.1",
+  "model": "openai/gpt-6-sol",
   "tools": [{"type": "web_search_preview"}],
   "input": "What are the latest AI news today?"
 }
@@ -72,7 +72,7 @@ OpenAI Responses API format. Supports web search, file search, and computer use 
 **With PDF/file input:**
 ```json
 {
-  "model": "openai/gpt-4.1",
+  "model": "openai/gpt-6-sol",
   "input": [
     {
       "type": "input_file",
@@ -95,7 +95,7 @@ Anthropic Messages API format. Native support for PDF analysis, extended thinkin
 **Basic request:**
 ```json
 {
-  "model": "anthropic/claude-sonnet-4-20250514",
+  "model": "anthropic/claude-sonnet-5-5",
   "max_tokens": 1024,
   "messages": [
     {"role": "user", "content": "Hello"}
@@ -106,7 +106,7 @@ Anthropic Messages API format. Native support for PDF analysis, extended thinkin
 **With PDF document (base64):**
 ```json
 {
-  "model": "anthropic/claude-sonnet-4-20250514",
+  "model": "anthropic/claude-sonnet-5-5",
   "max_tokens": 4096,
   "messages": [
     {
@@ -133,7 +133,7 @@ Anthropic Messages API format. Native support for PDF analysis, extended thinkin
 **With PDF document (URL):**
 ```json
 {
-  "model": "anthropic/claude-sonnet-4-20250514",
+  "model": "anthropic/claude-sonnet-5-5",
   "max_tokens": 4096,
   "messages": [
     {
@@ -159,7 +159,7 @@ Anthropic Messages API format. Native support for PDF analysis, extended thinkin
 **With extended thinking:**
 ```json
 {
-  "model": "anthropic/claude-sonnet-4-20250514",
+  "model": "anthropic/claude-sonnet-5-5",
   "max_tokens": 16000,
   "thinking": {
     "type": "enabled",
@@ -174,7 +174,7 @@ Anthropic Messages API format. Native support for PDF analysis, extended thinkin
 **With web search (via tool use):**
 ```json
 {
-  "model": "anthropic/claude-sonnet-4-20250514",
+  "model": "anthropic/claude-sonnet-5-5",
   "max_tokens": 4096,
   "tools": [
     {
@@ -339,4 +339,4 @@ Supported strategies:
 
 ## Pricing
 
-5% markup on model costs. All features included. $10 free credits on signup.
+Provider token prices, plus a 5% service fee on credit top-ups. All features included.

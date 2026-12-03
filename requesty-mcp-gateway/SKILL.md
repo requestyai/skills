@@ -5,11 +5,11 @@ description: Set up and manage MCP (Model Context Protocol) servers through Requ
 
 # Requesty MCP Gateway
 
-Connect AI coding tools (Claude Code, Cursor, Roo Code) to any MCP server through a single secure gateway — with centralized authentication, tool whitelisting, and usage analytics.
+Connect AI coding tools (Claude Code, Cursor, Roo Code) to any MCP server through a single secure gateway, with centralized authentication, tool whitelisting, and usage analytics.
 
 ## Prerequisites
 
-- Requesty account — https://app.requesty.ai
+- Requesty account: https://app.requesty.ai
 - MCP Gateway enabled: Settings → Integrations → MCP Gateway
 - Dashboard: https://app.requesty.ai/mcp-gateway
 
@@ -24,7 +24,7 @@ Without Requesty MCP Gateway:
 With Requesty MCP Gateway:
 - One gateway URL for all MCP servers
 - Centralized key management (org-wide or per-user)
-- Tool whitelisting — expose only approved tools
+- Tool whitelisting: expose only approved tools
 - Full analytics: who used what, when, how much
 
 ## Setup Steps
@@ -34,11 +34,11 @@ With Requesty MCP Gateway:
 Go to https://app.requesty.ai/mcp-gateway → **Add Server**
 
 **From template** (pre-configured for popular services):
-- GitHub — repository management, code search
-- Notion — workspace and content management
-- Linear — issue tracking, project management
-- Context7 — AI context management
-- Asana — task and project coordination
+- GitHub: repository management, code search
+- Notion: workspace and content management
+- Linear: issue tracking, project management
+- Context7: AI context management
+- Asana: task and project coordination
 
 **Custom server**:
 
@@ -57,16 +57,16 @@ Go to https://app.requesty.ai/mcp-gateway → **Add Server**
 
 ### 2. Whitelist Tools
 
-After registering a server, select which specific tools to expose. Only whitelisted tools are available to AI agents — everything else is blocked.
+After registering a server, select which specific tools to expose. Only whitelisted tools are available to AI agents, everything else is blocked.
 
 ### 3. Configure Authentication
 
-**Standard plan — Org-wide keys**:
+**Standard plan, Org-wide keys**:
 - Admin configures API keys for each MCP server once
 - All org members share the same authentication
 - Best for: internal tools, shared services, org-owned API keys
 
-**Enterprise plan — Per-user keys**:
+**Enterprise plan, Per-user keys**:
 - Admin registers servers and defines required auth headers
 - Each user provides their own keys via dashboard
 - Best for: external services requiring personal API keys (GitHub PATs, Linear tokens)
@@ -75,7 +75,7 @@ After registering a server, select which specific tools to expose. Only whitelis
 
 #### Claude Code
 
-Claude Code automatically discovers MCP servers through your Requesty API key — no additional MCP configuration needed. Just set up Claude Code with Requesty (see https://docs.requesty.ai/integrations/claude-code) and available MCP tools appear automatically.
+Claude Code automatically discovers MCP servers through your Requesty API key, no additional MCP configuration needed. Just set up Claude Code with Requesty (see https://docs.requesty.ai/integrations/claude-code) and available MCP tools appear automatically.
 
 #### Cursor
 
@@ -86,7 +86,7 @@ Add to Cursor's MCP settings (Settings → Features → MCP Integration):
   "requesty": {
     "url": "https://router.requesty.ai/v1/mcp",
     "headers": {
-      "Authorization": "Bearer rqy_your_api_key"
+      "Authorization": "Bearer rqsty-sk-..."
     }
   }
 }
@@ -101,7 +101,7 @@ Add to your `roo.config.json`:
   "requesty": {
     "url": "https://router.requesty.ai/v1/mcp",
     "headers": {
-      "Authorization": "Bearer rqy_your_api_key"
+      "Authorization": "Bearer rqsty-sk-..."
     }
   }
 }

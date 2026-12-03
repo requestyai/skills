@@ -1,15 +1,15 @@
 ---
 name: requesty-observability
-description: Set up full-stack LLM observability with Requesty — usage analytics, cost tracking, performance monitoring, session reconstruction, and tool call analytics. Use this skill when the user asks about monitoring AI usage, tracking LLM performance, setting up analytics dashboards, debugging AI conversations, understanding latency, analyzing tool call patterns, exporting analytics data, or tagging requests with metadata. Also use when the user mentions analytics headers, X-Requesty headers, request metadata, performance monitoring, P50/P90/P99 latency, cache hit rates, or session replay through Requesty.
+description: "Set up full-stack LLM observability with Requesty: usage analytics, cost tracking, performance monitoring, session reconstruction, and tool call analytics. Use this skill when the user asks about monitoring AI usage, tracking LLM performance, setting up analytics dashboards, debugging AI conversations, understanding latency, analyzing tool call patterns, exporting analytics data, or tagging requests with metadata. Also use when the user mentions analytics headers, X-Requesty headers, request metadata, performance monitoring, P50/P90/P99 latency, cache hit rates, or session replay through Requesty."
 ---
 
 # Requesty Observability
 
-Full-stack LLM observability: real-time usage analytics, per-request cost tracking, latency percentiles, tool call analytics, session reconstruction, and CSV exports — all built into the gateway with zero SDK changes.
+Full-stack LLM observability: real-time usage analytics, per-request cost tracking, latency percentiles, tool call analytics, session reconstruction, and CSV exports, all built into the gateway with zero SDK changes.
 
 ## Prerequisites
 
-- Requesty API key (`rqy_...`) — https://app.requesty.ai/api-keys
+- Requesty API key (`rqsty-sk-...`), https://app.requesty.ai/api-keys
 - Analytics dashboard: https://app.requesty.ai/analytics
 
 ## What You Get Out of the Box
@@ -36,7 +36,7 @@ from openai import OpenAI
 
 client = OpenAI(
     base_url="https://router.requesty.ai/v1",
-    api_key="rqy_...",
+    api_key="rqsty-sk-...",
     default_headers={
         "HTTP-Referer": "https://yourapp.com",       # identifies your app
         "X-Title": "My App",                          # human-readable app name
@@ -52,7 +52,7 @@ import OpenAI from "openai";
 
 const client = new OpenAI({
   baseURL: "https://router.requesty.ai/v1",
-  apiKey: "rqy_...",
+  apiKey: "rqsty-sk-...",
   defaultHeaders: {
     "HTTP-Referer": "https://yourapp.com",
     "X-Title": "My App",
@@ -72,10 +72,10 @@ curl https://router.requesty.ai/v1/chat/completions \
   -H "X-Requesty-Environment: production" \
   -H "X-Requesty-Team: platform" \
   -H "Content-Type: application/json" \
-  -d '{"model": "anthropic/claude-sonnet-4-5", "messages": [{"role": "user", "content": "Hello"}]}'
+  -d '{"model": "anthropic/claude-sonnet-5-5", "messages": [{"role": "user", "content": "Hello"}]}'
 ```
 
-**Auto-detected sources**: Cline, Roo Code, Claude Code, and Open WebUI automatically send `HTTP-Referer` and `X-Title` headers — you can filter by tool in your dashboards without any configuration.
+**Auto-detected sources**: Cline, Roo Code, Claude Code, and Open WebUI automatically send `HTTP-Referer` and `X-Title` headers, you can filter by tool in your dashboards without any configuration.
 
 ### Request Metadata (Body-Level)
 
@@ -83,7 +83,7 @@ For more structured metadata, use the `requesty` field in the request body:
 
 ```python
 response = client.chat.completions.create(
-    model="anthropic/claude-sonnet-4-5",
+    model="anthropic/claude-sonnet-5-5",
     messages=[...],
     extra_body={
         "requesty": {
@@ -151,7 +151,7 @@ response = client.chat.completions.create(
 
 ### Session Reconstruction
 
-Replay full conversation sessions for debugging — see the exact sequence of messages, tool calls, and model responses in a session:
+Replay full conversation sessions for debugging, see the exact sequence of messages, tool calls, and model responses in a session:
 
 https://app.requesty.ai/analytics → Session view
 
@@ -168,7 +168,7 @@ These inject `X-Requesty-*` headers per session so you can track cost per branch
 
 ```python
 response = client.chat.completions.create(
-    model="anthropic/claude-sonnet-4-5",
+    model="anthropic/claude-sonnet-5-5",
     messages=[{"role": "user", "content": "Hello"}]
 )
 
@@ -182,7 +182,7 @@ For streaming with cost:
 
 ```python
 response = client.chat.completions.create(
-    model="anthropic/claude-sonnet-4-5",
+    model="anthropic/claude-sonnet-5-5",
     messages=[{"role": "user", "content": "Hello"}],
     stream=True,
     stream_options={"include_usage": True}
@@ -204,7 +204,7 @@ Submit quality feedback on responses for tracking:
 import requests
 requests.post(
     "https://router.requesty.ai/v1/feedback",
-    headers={"Authorization": "Bearer rqy_..."},
+    headers={"Authorization": "Bearer rqsty-sk-..."},
     json={
         "request_id": response.id,
         "rating": "thumbs_up"  # or "thumbs_down"

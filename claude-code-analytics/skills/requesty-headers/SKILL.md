@@ -14,10 +14,10 @@ Every Claude Code request will carry these headers, computed at session launch:
 
 | Header | What it tracks |
 |--------|---------------|
-| `X-Requesty-Branch` | Current git branch — see cost per feature branch |
-| `X-Requesty-Repo` | `org/repo` from origin — break down spend across repos |
+| `X-Requesty-Branch` | Current git branch, see cost per feature branch |
+| `X-Requesty-Repo` | `org/repo` from origin, break down spend across repos |
 | `X-Requesty-Ai-Agent` | Claude Code version (e.g. `2.1.123 (Claude Code)`) |
-| `X-Requesty-User` | OS username — per-developer spend tracking |
+| `X-Requesty-User` | OS username, per-developer spend tracking |
 
 All data is available in your Requesty dashboards. For the full schema, see `references/header-spec.md`.
 
@@ -25,7 +25,7 @@ All data is available in your Requesty dashboards. For the full schema, see `ref
 
 Walk through these steps in order.
 
-### Step 1 — Inspect the environment
+### Step 1: Inspect the environment
 
 Run the inspect script to see what context will be captured:
 
@@ -37,7 +37,7 @@ The output is JSON showing the branch, repo, ai_agent, user, shell, and rc file 
 
 Show the user the JSON and confirm values look right. If `repo` or `branch` is `none`, ask whether they're in the right directory.
 
-### Step 2 — Install the wrapper
+### Step 2: Install the wrapper
 
 ```bash
 bash scripts/install.sh
@@ -47,7 +47,7 @@ This appends a shell function called `claude` to the user's rc file. The functio
 
 If the function is already installed, the script replaces it cleanly (markers `# --- Requesty header injection ---` bracket the block).
 
-### Step 3 — Verify
+### Step 3: Verify
 
 Tell the user to either run `source <rcfile>` or open a new terminal, then in any git repo:
 
@@ -59,9 +59,9 @@ If `type claude` returns the binary path, the rc file wasn't sourced.
 
 ## When something goes wrong
 
-- **Not in a git repo** — git fields fall back to `none`. Wrapper still works, requests still route, just untagged.
-- **Existing `claude` shell function** — don't overwrite blindly. Show the existing function and ask before replacing.
-- **Unknown shell** — install script writes the function to stdout for manual install.
+- **Not in a git repo**: git fields fall back to `none`. Wrapper still works, requests still route, just untagged.
+- **Existing `claude` shell function**: don't overwrite blindly. Show the existing function and ask before replacing.
+- **Unknown shell**: install script writes the function to stdout for manual install.
 
 ## What this skill does NOT do
 
