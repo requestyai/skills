@@ -32,7 +32,8 @@ OpenAPI spec: https://docs.requesty.ai/api-reference/requesty_management-openapi
 ### Short-lived key for a CI run or customer
 
 ```bash
-curl -X POST https://api-v2.requesty.ai/v1/manage/apikey \
+# Capture the new key instead of printing it, so it never appears in CI logs.
+RESPONSE=$(curl -s -X POST https://api-v2.requesty.ai/v1/manage/apikey \
   -H "Authorization: Bearer $REQUESTY_MANAGEMENT_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -40,7 +41,10 @@ curl -X POST https://api-v2.requesty.ai/v1/manage/apikey \
     "service_account_id": "<id from GET /service-account>",
     "monthly_limit": 5,
     "expires_at": "2026-12-31T23:59:59Z"
-  }'
+  }')
+KEY_ID=$(echo "$RESPONSE" | jq -r .api_key_id)
+REQUESTY_API_KEY=$(echo "$RESPONSE" | jq -r .api_key)
+echo "::add-mask::$REQUESTY_API_KEY"   # GitHub Actions; use your CI's secret masking
 ```
 
 Service accounts are non-human owners for keys, so spend is not tied to a person. Create them in the console (Admin Panel > Service Accounts); the API lists them. Delete the key at the end of the run with `DELETE /apikey/{id}`.
